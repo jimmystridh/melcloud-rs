@@ -35,8 +35,8 @@ fn ata_capabilities_and_all_flags() {
     let s = state(Kind::AirToAir);
     let status = parse(&entry(Kind::AirToAir), &s);
     assert_eq!(
-        status.last_seen.unwrap().to_rfc3339(),
-        "2026-01-02T03:04:05.123+00:00"
+        status.last_seen.unwrap().to_string(),
+        "2026-01-02T03:04:05.123Z"
     );
     assert_eq!(status.total_kwh, Some(1.8));
     let Equipment::AirToAir(a) = &status.equipment else {

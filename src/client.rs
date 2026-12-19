@@ -4,7 +4,7 @@ use std::{
     time::Duration,
 };
 
-use chrono::{Days, Local};
+use jiff::{ToSpan, ZonedDateTime};
 use reqwest::{RequestBuilder, header::HeaderValue};
 use serde_json::{Value, json};
 use tokio::{
@@ -332,14 +332,14 @@ impl Device {
         if let Some(report) = fresh(&cache, self.client.0.options.poll_interval) {
             return Ok(report.clone());
         }
-        let today = Local::now().date_naive();
+        let today = ZonedDateTime::now().date();
         let data = send(
             self.client
                 .request(reqwest::Method::POST, "EnergyCost/Report")
                 .json(&json!({
                     "DeviceId":self.id(),"UseCurrency":false,
-                    "FromDate":format!("{}T00:00:00",today-Days::new(2)),
-                    "ToDate":format!("{}T00:00:00",today+Days::new(2))
+                    "FromDate":format!("{}T00:00:00",today-2.days()),
+                    "ToDate":format!("{}T00:00:00",today+2.days())
                 })),
         )
         .await?;

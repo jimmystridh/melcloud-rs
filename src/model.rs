@@ -1,4 +1,4 @@
-use chrono::{DateTime, NaiveDateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -92,7 +92,7 @@ pub struct Unit {
 #[derive(Clone, Debug, Serialize)]
 pub struct Status {
     pub info: Info,
-    pub last_seen: Option<DateTime<Utc>>,
+    pub last_seen: Option<Timestamp>,
     pub power: bool,
     pub offline: bool,
     pub pending: bool,
@@ -435,9 +435,9 @@ impl Status {
             (_, reading) => reading.map(|wh| wh / 1000.),
         };
         let last_seen = s["LastCommunication"].as_str().and_then(|v| {
-            v.parse::<DateTime<Utc>>()
+            v.parse::<Timestamp>()
                 .ok()
-                .or_else(|| v.parse::<NaiveDateTime>().ok().map(|dt| dt.and_utc()))
+                .or_else(|| format!("{v}Z").parse().ok())
         });
         Ok(Self {
             info,
