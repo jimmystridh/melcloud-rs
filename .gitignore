@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+/target
+/.ruff_cache
+/pump_status.py
+.DS_Store

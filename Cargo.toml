@@ -1,0 +1,41 @@
+[workspace]
+
+[package]
+name = "melcloud"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+authors = ["Jimmy Stridh <jimmystridh@users.noreply.github.com>"]
+description = "Async Mitsubishi Electric MELCloud client and CLI for heat pumps and energy recovery ventilators"
+license = "MIT"
+repository = "https://github.com/jimmystridh/melcloud-rs"
+readme = "README.md"
+keywords = ["melcloud", "mitsubishi", "heat-pump", "hvac", "home-automation"]
+categories = ["api-bindings", "asynchronous", "command-line-utilities"]
+include = ["src/**/*.rs", "README.md", "LICENSE", "Cargo.lock", "Cargo.toml"]
+
+[features]
+default = ["cli"]
+cli = ["dep:clap", "dep:dotenvy", "tokio/macros"]
+
+[[bin]]
+name = "melcloud"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+chrono = { version = "0.4.42", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"], optional = true }
+dotenvy = { version = "0.15", optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1.48", features = ["rt", "sync", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1.48", features = ["macros", "test-util"] }
+wiremock = "0.6"
+
+[lints.rust]
+unsafe_code = "forbid"
